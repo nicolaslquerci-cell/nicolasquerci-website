@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nicolas Querci | Portfolio",
-  description: "Portfolio pessoal de Nicolas Querci.",
+  title: "Nicolas Querci | Portfólio",
+  description: "Portfólio de Nicolas Querci, designer UX/UI e desenvolvedor front-end.",
   other: {
     "codex-preview": "development",
   },

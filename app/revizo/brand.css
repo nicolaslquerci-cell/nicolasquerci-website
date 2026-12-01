@@ -1,0 +1,11 @@
+.revizo-brand{display:inline-flex;align-items:center;gap:2px;height:40px;max-width:100%;white-space:nowrap}
+.revizo-brand>img{display:block;width:auto;height:100%;max-width:none}
+.revizo-brand-bars{position:relative;display:block;width:25px;height:100%;flex:none;color:#6546e8}
+.revizo-brand.is-mark .revizo-brand-bars{width:20px;height:32px;color:#deded8}
+.revizo-brand-bars i{position:absolute;width:29%;background:currentColor;border-radius:1px}
+.revizo-brand-bars i:nth-child(1){left:0;top:0;height:48%}
+.revizo-brand-bars i:nth-child(2){left:35%;top:0;height:26%}
+.revizo-brand-bars i:nth-child(3){right:0;top:0;height:48%}
+.revizo-brand-bars i:nth-child(4){left:0;bottom:0;height:48%}
+.revizo-brand-bars i:nth-child(5){left:35%;bottom:0;height:70%}
+.revizo-brand-bars i:nth-child(6){right:0;bottom:0;height:48%}
