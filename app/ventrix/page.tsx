@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
+import { CaseMobileNavigation } from "../CaseMobileNavigation";
 import { useCaseScrollReveal } from "../useCaseScrollReveal";
 import "../caseScrollReveal.css";
 import "./ventrix.css";
@@ -219,7 +220,7 @@ export default function VentrixCase() {
       <HeaderNavigation label={portfolioCopy.ui.navigation} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{portfolioLinks.map((link) => <Link key={link.id} href={`/#${link.id}`} className={link.id === "projetos" ? "is-active" : undefined} aria-current={link.id === "projetos" ? "page" : undefined}>{portfolioCopy.nav[link.key]}</Link>)}</HeaderNavigation>
       <div className="language-selector"><button className="language-button" type="button" aria-label={portfolioCopy.ui.selectLanguage} aria-expanded={languageOpen} aria-controls="ventrix-language-dropdown" onClick={() => setLanguageOpen((open) => !open)}><span aria-hidden="true" className="language-icon" /></button><div id="ventrix-language-dropdown" className={`language-dropdown${languageOpen ? " is-open" : ""}`} aria-hidden={!languageOpen} inert={!languageOpen}>{languageOptions.map((item) => <button key={item.code} type="button" lang={item.lang} aria-current={locale === item.code ? "true" : undefined} onClick={() => { setLocale(item.code); setLanguageOpen(false); }}>{item.label}</button>)}</div></div>
     </header>
-    <div className="ventrix-project-nav"><div className="ventrix-project-nav-inner"><a href="#top" aria-label={t.topLabel}><img src="/ventrix-symbol.svg" alt="" /></a><nav aria-label={t.navLabel}>{sections.map((id, i) => <a key={id} href={`#${id}`} className={activeSection === id ? "is-active" : ""} aria-current={activeSection === id ? "location" : undefined}>{t.nav[i]}</a>)}</nav></div></div>
+    <div className="ventrix-project-nav"><div className="ventrix-project-nav-inner"><a href="#top" aria-label={t.topLabel}><img src="/ventrix-symbol.svg" alt="" /></a><CaseMobileNavigation label={t.navLabel} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} items={sections.map((id, i) => ({ id, label: t.nav[i] }))} activeSection={activeSection} onOpen={() => setLanguageOpen(false)} /></div></div>
 
     <section id="top" className="ventrix-hero"><div className="ventrix-container ventrix-hero-inner"><div className="ventrix-hero-copy"><h1>{t.hero}<br /><em>{t.heroAccent}</em></h1><p>{t.heroBody}</p><a className="ventrix-cta" href="#overview">{t.explore}</a></div><div className="ventrix-hero-visual"><img className="vx-generated-hero" src="/ventrix-mockup-hero-clean.png" alt="Terminal desktop e aplicativo mobile Ventrix em mockup de estúdio" fetchPriority="high" /></div></div></section>
     <div className="ventrix-meta"><div className="ventrix-container"><div><small>{t.role}</small><strong>{t.roleValue}</strong></div><div><small>{t.product}</small><strong>{t.productValue}</strong></div><div><small>{t.stage}</small><strong>{t.stageValue}</strong></div></div></div>

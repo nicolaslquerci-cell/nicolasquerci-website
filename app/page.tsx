@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, MouseEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { languageOptions, translations, type Locale } from "./i18n";
 import { HeaderNavigation } from "./HeaderNavigation";
 import { RevizoLogo } from "./revizo/RevizoLogo";
@@ -130,12 +130,29 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("");
   const [activeProjectImageIndex, setActiveProjectImageIndex] = useState(0);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const [isProjectDescriptionExpanded, setIsProjectDescriptionExpanded] = useState(false);
+  const projectDescriptionRef = useRef<HTMLParagraphElement>(null);
   const t = translations[locale];
   const isRevizoActive = activeProjectIndex === 1;
   const isVentrixActive = activeProjectIndex === 2;
   const isCargoActive = activeProjectIndex === 3;
   const projectCopy = isCargoActive ? cargoProjectCopy[locale] : isVentrixActive ? ventrixProjectCopy[locale] : isRevizoActive ? revizoProjectCopy[locale] : t.project;
   const projectSlides = isCargoActive ? cargoProjectImages : isVentrixActive ? ventrixProjectImages : isRevizoActive ? revizoProjectImages : somaProjectImages;
+  const projectHref = isCargoActive ? "/cargo-chaos" : isVentrixActive ? "/ventrix" : isRevizoActive ? "/revizo" : "/soma";
+  const projectTags = isCargoActive ? cargoProjectCopy[locale].tags : isVentrixActive ? ventrixProjectCopy[locale].tags : isRevizoActive ? revizoProjectCopy[locale].tags : ["UserTesting", "FigJam", "Figma", t.project.mobile];
+
+  useEffect(() => {
+    const updateDescriptionHeight = () => {
+      const description = projectDescriptionRef.current;
+      if (description) {
+        description.style.setProperty("--project-description-full-height", `${description.scrollHeight}px`);
+      }
+    };
+
+    updateDescriptionHeight();
+    window.addEventListener("resize", updateDescriptionHeight);
+    return () => window.removeEventListener("resize", updateDescriptionHeight);
+  }, [projectCopy.description]);
 
   useCaseScrollReveal(
     ".site-shell",
@@ -230,6 +247,7 @@ export default function Home() {
   const changeProject = (direction: -1 | 1) => {
     setActiveProjectIndex((index) => (index + direction + 4) % 4);
     setActiveProjectImageIndex(0);
+    setIsProjectDescriptionExpanded(false);
   };
 
   const changeAboutView = (nextView: string) => {
@@ -275,6 +293,13 @@ export default function Home() {
     const contentHeight = contentBottom - contentTop;
     const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 80;
     const controlsTop = aboutSection.querySelector(".about-section-actions")?.getBoundingClientRect().top ?? contentTop;
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + controlsTop - headerHeight - 16),
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+      return;
+    }
     const groupTop = Math.min(controlsTop, contentTop);
     const groupHeight = contentBottom - groupTop;
     const canCenterWholeGroup = groupHeight + headerHeight + 24 <= window.innerHeight;
@@ -397,15 +422,16 @@ export default function Home() {
             height="128"
           />
         </div>
-      
         <div className="skill-pills" aria-label={t.ui.specialties}>
-          <span className="skill-pill skill-pill-frontend"><span className="skill-pill-badge" aria-hidden="true" /><span>{t.hero.badges[0]}</span></span>
-          <span className="skill-pill skill-pill-figma"><span className="skill-pill-badge" aria-hidden="true" /><span>{t.hero.badges[1]}</span></span>
-          <span className="skill-pill skill-pill-ux"><span className="skill-pill-badge" aria-hidden="true" /><span>{t.hero.badges[2]}</span></span>
-          <span className="skill-pill skill-pill-experience"><span className="skill-pill-badge" aria-hidden="true" /><span>{t.hero.badges[3]}</span></span>
+          {(["frontend", "figma", "ux", "experience"] as const).map((skill, index) => (
+            <span className={`skill-pill skill-pill-${skill}`} key={skill}>
+              <span className="skill-pill-badge" aria-hidden="true" />
+              <span>{t.hero.badges[index]}</span>
+            </span>
+          ))}
         </div>
       </div>
-      <section id="projetos" className="projects-section" aria-label={t.ui.projects}>
+      <section id="projetos" className="projects-section" data-project={isCargoActive ? "cargo" : isVentrixActive ? "ventrix" : isRevizoActive ? "revizo" : "soma"} aria-label={t.ui.projects}>
         <div className="projects-grid">
           <div className="project-header-row">
             <div className="project-brand" key={`brand-${activeProjectIndex}`}>
@@ -426,9 +452,14 @@ export default function Home() {
               <span>{projectCopy.lines[0]}</span>
               <span>{projectCopy.lines[1]}{locale === "zh" ? "" : " "}<span className="project-title-script">{projectCopy.script}</span></span>
             </h2>
-            <p className="project-description">{projectCopy.description}</p>
-            <div className="project-tags" aria-label={t.ui.projectTools}>
-              {(isCargoActive ? cargoProjectCopy[locale].tags : isVentrixActive ? ventrixProjectCopy[locale].tags : isRevizoActive ? revizoProjectCopy[locale].tags : ["UserTesting", "FigJam", "Figma", t.project.mobile]).map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
+            <p ref={projectDescriptionRef} id="project-description" className={`project-description${isProjectDescriptionExpanded ? " is-expanded" : ""}`}>{projectCopy.description}</p>
+            <button type="button" className="project-description-toggle" aria-expanded={isProjectDescriptionExpanded} aria-controls="project-description" onClick={() => {
+              const description = projectDescriptionRef.current;
+              if (description) description.style.setProperty("--project-description-full-height", `${description.scrollHeight}px`);
+              setIsProjectDescriptionExpanded((expanded) => !expanded);
+            }}>{isProjectDescriptionExpanded ? t.ui.readLess : t.ui.readMore}</button>
+            <div className="project-tags project-tags-desktop" aria-label={t.ui.projectTools}>
+              {projectTags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
             </div>
           </div>
 
@@ -455,11 +486,12 @@ export default function Home() {
                     />
                   ))}
                 </div>
+                <a href={projectHref} className="project-details-button project-details-button-mobile"><span>{t.project.details}</span></a>
               </div>
             </div>
           </div>
 
-          <a href={isCargoActive ? "/cargo-chaos" : isVentrixActive ? "/ventrix" : isRevizoActive ? "/revizo" : "/soma"} className="project-details-button">
+          <a href={projectHref} className="project-details-button project-details-button-desktop">
             <span>{t.project.details}</span>
           </a>
         </div>

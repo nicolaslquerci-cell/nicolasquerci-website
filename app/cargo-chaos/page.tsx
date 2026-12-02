@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
+import { CaseMobileNavigation } from "../CaseMobileNavigation";
 import { useCaseScrollReveal } from "../useCaseScrollReveal";
 import "../caseScrollReveal.css";
 import "./cargo-chaos.css";
@@ -145,7 +146,7 @@ export default function CargoChaosCase() {
       <HeaderNavigation label={portfolio.ui.navigation} openLabel={portfolio.ui.openMenu} closeLabel={portfolio.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{links.map((item) => <Link key={item.id} href={`/#${item.id}`} className={item.id === "projetos" ? "is-active" : undefined} aria-current={item.id === "projetos" ? "page" : undefined}>{portfolio.nav[item.key]}</Link>)}</HeaderNavigation>
       <div className="language-selector"><button className="language-button" type="button" aria-label={portfolio.ui.selectLanguage} aria-expanded={languageOpen} aria-controls="cargo-language-dropdown" onClick={() => setLanguageOpen(!languageOpen)}><span className="language-icon" aria-hidden="true" /></button><div id="cargo-language-dropdown" className={`language-dropdown${languageOpen ? " is-open" : ""}`} aria-hidden={!languageOpen} inert={!languageOpen}>{languageOptions.map((item) => <button key={item.code} type="button" lang={item.lang} aria-current={locale === item.code ? "true" : undefined} onClick={() => { setLocale(item.code); setLanguageOpen(false); }}>{item.label}</button>)}</div></div>
     </header>
-    <div className="cc-project-nav"><div className="cc-project-nav-inner"><a href="#top" aria-label="Cargo Chaos"><img src="/cargo-chaos/logo-main.png" alt="Cargo Chaos" /></a><nav aria-label={t.caseNavigation}>{anchors.map((id, i) => <a key={id} href={`#${id}`} className={activeSection === id ? "is-active" : undefined}>{t.nav[i]}</a>)}</nav></div></div>
+    <div className="cc-project-nav"><div className="cc-project-nav-inner"><a href="#top" aria-label="Cargo Chaos"><img src="/cargo-chaos/logo-main.png" alt="Cargo Chaos" /></a><CaseMobileNavigation label={t.caseNavigation} openLabel={portfolio.ui.openMenu} closeLabel={portfolio.ui.closeMenu} items={anchors.map((id, i) => ({ id, label: t.nav[i] }))} activeSection={activeSection} onOpen={() => setLanguageOpen(false)} /></div></div>
 
     <section id="top" className="cc-hero"><img src="/cargo-chaos/splash-figma-224-183.png" alt={t.heroImageAlt} fetchPriority="high" /><div className="cc-hero-scroll"><span>{t.eyebrow}</span><a href="#overview">↓ {t.explore}</a></div></section>
     <section id="overview" className="cc-intro cc-section"><div className="cc-wrap"><div className="cc-index"><span>{t.overviewLabel}</span><span>✳</span></div><div className="cc-intro-grid"><div><span className="cc-eyebrow">{t.eyebrow}</span><h1>{t.heroTitle}</h1><p className="cc-lead">{t.heroBody}</p><blockquote>{t.overviewQuote}</blockquote></div><div className="cc-intro-aside"><h2>{t.overviewTitle}</h2><p>{t.overviewBody}</p><div className="cc-meta"><div><small>{t.role}</small><strong>{t.roleValue}</strong></div><div><small>{t.surface}</small><strong>{t.surfaceValue}</strong></div><div><small>{t.focus}</small><strong>{t.focusValue}</strong></div></div></div></div></div></section>

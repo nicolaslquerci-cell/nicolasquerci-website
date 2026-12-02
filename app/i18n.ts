@@ -8,7 +8,7 @@ type Copy = {
   ui: {
     header: string; home: string; navigation: string; selectLanguage: string; openMenu: string; closeMenu: string;
     specialties: string; projects: string; projectNavigation: string;
-    previousProject: string; nextProject: string; projectTools: string;
+    previousProject: string; nextProject: string; projectTools: string; readMore: string; readLess: string;
     projectPreview: string; aboutControls: string; aboutMenu: string;
     education: string; experience: string; skillTools: string;
     contactMethods: string; areas: string; whatsapp: string; linkedin: string; github: string;
@@ -54,7 +54,7 @@ export const translations: Record<Locale, Copy> = {
     ui: {
       header: "Cabeçalho principal", home: "Página inicial", navigation: "Navegação principal", selectLanguage: "Selecionar idioma", openMenu: "Abrir menu", closeMenu: "Fechar menu",
       specialties: "Especialidades", projects: "Projetos", projectNavigation: "Navegação entre projetos",
-      previousProject: "Projeto anterior", nextProject: "Próximo projeto", projectTools: "Ferramentas e métodos usados no projeto",
+      previousProject: "Projeto anterior", nextProject: "Próximo projeto", projectTools: "Ferramentas e métodos usados no projeto", readMore: "Ver mais", readLess: "Ver menos",
       projectPreview: "Prévia visual do projeto Soma", aboutControls: "Controles da seção Sobre mim", aboutMenu: "Abrir navegação Sobre mim",
       education: "Formação em UX", experience: "Experiência profissional", skillTools: "Skills e ferramentas utilizadas",
       contactMethods: "Formas de contato", areas: "Áreas de atuação", whatsapp: "Enviar mensagem pelo WhatsApp",
@@ -69,7 +69,7 @@ export const translations: Record<Locale, Copy> = {
     project: {
       lines: ["Experiência financeira", "compartilhada"], script: "entre casais.",
       description: "Soma é uma experiência de finanças compartilhadas criada para tornar a gestão financeira entre casais mais simples e transparente. A partir de UX Research e análise do comportamento dos usuários, transformei dores relacionadas à divisão de despesas, organização e planejamento em jornadas, fluxos e soluções de produto focadas em colaboração e facilidade de uso.",
-      details: "Detalhes", mobile: "Mobile",
+      details: "Ver case", mobile: "Mobile",
       imageAlts: ["Tela do aplicativo Soma em um iPhone", "Conversa com o assistente Soma em um iPhone", "Tela inicial do aplicativo Soma em um iPhone", "Notificações do aplicativo Soma em um iPhone"],
     },
     about: {
@@ -130,7 +130,7 @@ export const translations: Record<Locale, Copy> = {
     ui: {
       header: "Main header", home: "Home", navigation: "Main navigation", selectLanguage: "Select language", openMenu: "Open menu", closeMenu: "Close menu",
       specialties: "Specialties", projects: "Projects", projectNavigation: "Project navigation",
-      previousProject: "Previous project", nextProject: "Next project", projectTools: "Tools and methods used in this project",
+      previousProject: "Previous project", nextProject: "Next project", projectTools: "Tools and methods used in this project", readMore: "Read more", readLess: "Read less",
       projectPreview: "Soma project preview", aboutControls: "About me controls", aboutMenu: "Open About me navigation",
       education: "UX education", experience: "Professional experience", skillTools: "Skills and tools used",
       contactMethods: "Contact options", areas: "Areas of expertise", whatsapp: "Send a WhatsApp message",
@@ -145,7 +145,7 @@ export const translations: Record<Locale, Copy> = {
     project: {
       lines: ["A shared financial", "experience"], script: "for couples.",
       description: "Soma is a shared finance experience designed to make managing money as a couple simpler and more transparent. Through UX research and analysis of user behavior, I turned challenges around splitting expenses, organization, and planning into journeys, flows, and product solutions focused on collaboration and ease of use.",
-      details: "Details", mobile: "Mobile",
+      details: "View case", mobile: "Mobile",
       imageAlts: ["Soma app screen on an iPhone", "Conversation with the Soma assistant on an iPhone", "Soma app home screen on an iPhone", "Soma app notifications on an iPhone"],
     },
     about: {
@@ -206,7 +206,7 @@ export const translations: Record<Locale, Copy> = {
     ui: {
       header: "Encabezado principal", home: "Inicio", navigation: "Navegación principal", selectLanguage: "Seleccionar idioma", openMenu: "Abrir menú", closeMenu: "Cerrar menú",
       specialties: "Especialidades", projects: "Proyectos", projectNavigation: "Navegación entre proyectos",
-      previousProject: "Proyecto anterior", nextProject: "Proyecto siguiente", projectTools: "Herramientas y métodos del proyecto",
+      previousProject: "Proyecto anterior", nextProject: "Proyecto siguiente", projectTools: "Herramientas y métodos del proyecto", readMore: "Ver más", readLess: "Ver menos",
       projectPreview: "Vista previa del proyecto Soma", aboutControls: "Controles de Sobre mí", aboutMenu: "Abrir navegación de Sobre mí",
       education: "Formación en UX", experience: "Experiencia profesional", skillTools: "Habilidades y herramientas utilizadas",
       contactMethods: "Opciones de contacto", areas: "Áreas de trabajo", whatsapp: "Enviar un mensaje por WhatsApp",
@@ -221,7 +221,7 @@ export const translations: Record<Locale, Copy> = {
     project: {
       lines: ["Una experiencia financiera", "compartida"], script: "en pareja.",
       description: "Soma es una experiencia de finanzas compartidas creada para hacer que la gestión del dinero en pareja sea más simple y transparente. A partir de la investigación UX y el análisis del comportamiento de los usuarios, convertí dificultades relacionadas con el reparto de gastos, la organización y la planificación en recorridos, flujos y soluciones de producto centradas en la colaboración y la facilidad de uso.",
-      details: "Detalles", mobile: "Móvil",
+      details: "Ver caso", mobile: "Móvil",
       imageAlts: ["Pantalla de Soma en un iPhone", "Conversación con el asistente de Soma en un iPhone", "Pantalla de inicio de Soma en un iPhone", "Notificaciones de Soma en un iPhone"],
     },
     about: {
@@ -282,7 +282,7 @@ export const translations: Record<Locale, Copy> = {
     ui: {
       header: "主导航栏", home: "返回首页", navigation: "主导航", selectLanguage: "选择语言", openMenu: "打开菜单", closeMenu: "关闭菜单",
       specialties: "专业领域", projects: "项目", projectNavigation: "项目导航",
-      previousProject: "上一个项目", nextProject: "下一个项目", projectTools: "项目使用的工具与方法",
+      previousProject: "上一个项目", nextProject: "下一个项目", projectTools: "项目使用的工具与方法", readMore: "查看更多", readLess: "收起",
       projectPreview: "Soma 项目预览", aboutControls: "关于我页面导航", aboutMenu: "打开关于我导航",
       education: "UX 教育经历", experience: "职业经历", skillTools: "使用的技能与工具",
       contactMethods: "联系方式", areas: "专业领域", whatsapp: "通过 WhatsApp 发送消息",
@@ -297,7 +297,7 @@ export const translations: Record<Locale, Copy> = {
     project: {
       lines: ["为伴侣打造的", "共享财务"], script: "体验。",
       description: "Soma 是一款让伴侣之间的财务管理更加简单、透明的共享财务产品。通过用户研究和行为分析，我将费用分摊、日常整理与财务规划中的痛点转化为用户旅程、交互流程和产品方案，重点提升协作与易用性。",
-      details: "查看详情", mobile: "移动端",
+      details: "查看案例", mobile: "移动端",
       imageAlts: ["iPhone 上的 Soma 应用界面", "iPhone 上与 Soma 助手的对话", "iPhone 上的 Soma 应用首页", "iPhone 上的 Soma 应用通知"],
     },
     about: {
