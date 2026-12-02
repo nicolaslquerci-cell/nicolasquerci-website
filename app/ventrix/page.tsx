@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
+import { CaseEvidence } from "../CaseEvidence";
 import { CaseMobileNavigation } from "../CaseMobileNavigation";
 import { useCaseScrollReveal } from "../useCaseScrollReveal";
 import "../caseScrollReveal.css";
@@ -187,7 +188,7 @@ export default function VentrixCase() {
   const p = presentation[locale];
   const portfolioCopy = translations[locale];
 
-  useCaseScrollReveal(".ventrix-case", ".ventrix-index,.ventrix-overview-copy,.ventrix-overview-photo,.ventrix-research-head,.ventrix-research-card,.ventrix-flow-head,.vf-stage,.vf-branch,.vf-note,.ventrix-solution-head,.vx-showcase,.vx-screen-card,.vx-mobile-showcase,.ventrix-feature,.ventrix-process-head,.ventrix-step,.ventrix-outcome-copy,.ventrix-outcome-list,.ventrix-footer-main");
+  useCaseScrollReveal(".ventrix-case", ".ventrix-index,.ventrix-overview-copy,.ventrix-overview-photo,.ventrix-research-head,.ventrix-research-card,.ventrix-flow-head,.vf-stage,.vf-branch,.vf-note,.ventrix-solution-head,.vx-showcase,.vx-screen-card,.vx-mobile-showcase,.ventrix-feature,.ventrix-process-head,.ventrix-step,.ventrix-outcome-copy,.ventrix-outcome-list,.case-evidence__intro,.case-evidence__decisions,.case-evidence__plan,.ventrix-footer-main");
 
   useEffect(() => {
     try {
@@ -245,6 +246,7 @@ export default function VentrixCase() {
 
     <section className="ventrix-section ventrix-outcome"><div className="ventrix-container"><div className="ventrix-index"><span>{t.outcomeLabel}</span><img src="/ventrix-symbol.svg" alt="" /></div><div className="ventrix-outcome-grid"><div className="ventrix-outcome-copy"><h2>{t.outcomeTitle}</h2><p>{t.outcomeBody}</p></div><ul className="ventrix-outcome-list">{t.outcomePoints.map((point, i) => <li key={point}><span>0{i + 1}</span>{point}</li>)}</ul></div></div></section>
 
+    <CaseEvidence caseId="ventrix" locale={locale} />
     <footer className="ventrix-footer"><div className="ventrix-container"><div className="ventrix-footer-main"><img src="/ventrix-symbol.svg" alt="" /><h2>{t.endTitle}</h2><p>{t.endBody}</p><Link href="/#contato">{t.endCta}</Link></div><div className="ventrix-footer-bottom"><span>NICOLAS QUERCI / 2026</span><Link href="/#projetos">{t.back} <span aria-hidden="true">↑</span></Link></div></div></footer>
   </main>;
 }

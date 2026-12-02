@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
+import { CaseEvidence } from "../CaseEvidence";
 import { useCaseScrollReveal } from "../useCaseScrollReveal";
 import { RevizoLogo } from "./RevizoLogo";
 import "../caseScrollReveal.css";
@@ -39,7 +40,7 @@ const copy: Record<Locale, Copy> = {
     heroTitle: ["Revisar em conjunto.", "Decidir com"], heroScript: "clareza.", heroLead: "Uma experiência para transformar renders, feedbacks e aprovações em um fluxo visual que toda a equipe consegue acompanhar.", heroImageAlt: "Dashboard do Revizo com projetos arquitetônicos, revisões e aprovações", explore: "Explorar o case",
     role: "Meu papel", roleValue: "UX Research · UX/UI Design", scope: "Escopo", scopeValue: "Pesquisa ao protótipo", format: "Produto", formatValue: "Plataforma desktop · Conceito",
     overviewLabel: "01 / O projeto", overviewTitle: "Quando o feedback perde a imagem, o trabalho perde contexto.", overviewBody: "Revizo é uma plataforma conceitual de revisão e aprovação de projetos 3D para artistas, arquitetos e clientes. Ela aproxima o comentário do ponto exato do render, organiza a evolução das versões e torna a decisão de aprovação explícita e rastreável.", questionLabel: "A pergunta de design", question: "Como tornar a revisão de renders tão clara para quem cria quanto para quem aprova?",
-    researchLabel: "02 / Pesquisa", researchTitle: "Três perspectivas. Um fluxo compartilhado.", researchBody: "A pesquisa reuniu as perspectivas de artistas 3D, arquitetos e clientes para identificar atritos na troca de feedback, no controle de versões e na aprovação. A síntese abaixo apresenta oportunidades de design, sem atribuir resultados medidos a um produto ainda conceitual.", peopleLabel: "Quem participa da decisão", people: [
+    researchLabel: "02 / Pesquisa", researchTitle: "Três perspectivas. Um fluxo compartilhado.", researchBody: "A síntese considera as necessidades de artistas 3D, arquitetos e clientes na troca de feedback, no controle de versões e na aprovação. Como amostra e roteiro de entrevistas não estão documentados neste case, esses atritos são tratados como hipóteses a verificar com os três perfis.", peopleLabel: "Quem participa da decisão", people: [
       { role: "Artista 3D", need: "Precisa de feedback visual e centralizado para evitar interpretar mensagens soltas." },
       { role: "Arquiteto / gestor", need: "Precisa acompanhar prazos, versões e o que ainda depende de revisão." },
       { role: "Cliente aprovador", need: "Precisa apontar ajustes e dar o aval sem aprender uma ferramenta complexa." },
@@ -68,7 +69,7 @@ const copy: Record<Locale, Copy> = {
     heroTitle: ["Review together.", "Decide with"], heroScript: "clarity.", heroLead: "An experience that turns renders, feedback and approvals into a visual workflow the whole team can follow.", heroImageAlt: "Revizo dashboard with architecture projects, reviews and approvals", explore: "Explore the case",
     role: "My role", roleValue: "UX Research · UX/UI Design", scope: "Scope", scopeValue: "Research to prototype", format: "Product", formatValue: "Desktop platform · Concept",
     overviewLabel: "01 / The project", overviewTitle: "When feedback loses the image, work loses context.", overviewBody: "Revizo is a concept platform for reviewing and approving 3D projects. It brings comments to the precise point on a render, organizes version history and makes approval explicit and traceable.", questionLabel: "The design question", question: "How can render review be as clear for creators as it is for approvers?",
-    researchLabel: "02 / Research", researchTitle: "Three perspectives. One shared workflow.", researchBody: "The research brought together the perspectives of 3D artists, architects and clients to identify friction in feedback, version control and approval. The summary below presents design opportunities without claiming measured results for a product that remains conceptual.", peopleLabel: "Who makes the decision", people: [
+    researchLabel: "02 / Research", researchTitle: "Three perspectives. One shared workflow.", researchBody: "This synthesis considers the needs of 3D artists, architects and clients in feedback, version control and approval. Because a participant sample and interview script are not documented here, these friction points are hypotheses to check with all three roles.", peopleLabel: "Who makes the decision", people: [
       { role: "3D artist", need: "Needs visual, centralized feedback instead of scattered messages." }, { role: "Architect / manager", need: "Needs to track timelines, versions and pending reviews." }, { role: "Approving client", need: "Needs to request changes and approve work without a complex tool." },
     ], painLabel: "Friction points", pains: [
       { title: "Contextless comments", body: "Messages outside the image require extra explanation." }, { title: "Wrong version in use", body: "Without a clear history, revisions may start from an old render." }, { title: "Informal approval", body: "A quick chat reply does not record what was accepted." }, { title: "Fragmented tools", body: "Files and decisions are scattered across channels." },
@@ -89,7 +90,7 @@ const copy: Record<Locale, Copy> = {
     heroTitle: ["Revisar juntos.", "Decidir con"], heroScript: "claridad.", heroLead: "Una experiencia que convierte renders, comentarios y aprobaciones en un flujo visual compartido.", heroImageAlt: "Panel de Revizo con proyectos de arquitectura, revisiones y aprobaciones", explore: "Explorar el caso",
     role: "Mi rol", roleValue: "Investigación UX · Diseño UX/UI", scope: "Alcance", scopeValue: "De investigación a prototipo", format: "Producto", formatValue: "Plataforma de escritorio · Concepto",
     overviewLabel: "01 / El proyecto", overviewTitle: "Cuando el comentario pierde la imagen, el trabajo pierde contexto.", overviewBody: "Revizo es una plataforma conceptual para revisar y aprobar proyectos 3D. Sitúa los comentarios sobre el render, organiza las versiones y hace que la aprobación sea explícita y rastreable.", questionLabel: "La pregunta de diseño", question: "¿Cómo hacer que revisar renders sea claro para quien crea y para quien aprueba?",
-    researchLabel: "02 / Investigación", researchTitle: "Tres perspectivas. Un flujo compartido.", researchBody: "La investigación reunió las perspectivas de artistas 3D, arquitectos y clientes para identificar dificultades en los comentarios, el control de versiones y la aprobación. La síntesis presenta oportunidades de diseño sin atribuir resultados medidos a un producto todavía conceptual.", peopleLabel: "Quién participa", people: [
+    researchLabel: "02 / Investigación", researchTitle: "Tres perspectivas. Un flujo compartido.", researchBody: "La síntesis considera las necesidades de artistas 3D, arquitectos y clientes en comentarios, versiones y aprobación. Como la muestra y el guion de entrevistas no están documentados aquí, estas dificultades son hipótesis por comprobar con los tres perfiles.", peopleLabel: "Quién participa", people: [
       { role: "Artista 3D", need: "Necesita comentarios visuales y centralizados." }, { role: "Arquitecto / gestor", need: "Necesita seguir plazos, versiones y revisiones pendientes." }, { role: "Cliente aprobador", need: "Necesita señalar ajustes y aprobar sin una herramienta compleja." },
     ], painLabel: "Problemas que orientaron el diseño", pains: [
       { title: "Comentarios sin contexto", body: "Los mensajes fuera de la imagen requieren explicaciones." }, { title: "Versión equivocada", body: "Sin historial, se puede trabajar sobre un render antiguo." }, { title: "Aprobación informal", body: "Un mensaje no registra qué se aceptó." }, { title: "Herramientas fragmentadas", body: "Archivos y decisiones quedan dispersos." },
@@ -110,7 +111,7 @@ const copy: Record<Locale, Copy> = {
     heroTitle: ["一起审阅，", "清晰地"], heroScript: "做决定。", heroLead: "将渲染图、反馈与审批整合为团队都能理解的可视化工作流程。", heroImageAlt: "展示建筑项目、审阅与审批的 Revizo 控制台", explore: "浏览案例",
     role: "我的职责", roleValue: "用户研究 · UX/UI 设计", scope: "项目范围", scopeValue: "从研究到原型", format: "产品", formatValue: "桌面平台 · 概念项目",
     overviewLabel: "01 / 项目介绍", overviewTitle: "反馈脱离图像，工作就失去语境。", overviewBody: "Revizo 是用于 3D 项目审阅与审批的概念平台。它把评论锚定在渲染图上，整理版本历史，并使审批决定清晰可追溯。", questionLabel: "设计问题", question: "如何让创作者和审批者都能清晰地审阅渲染图？",
-    researchLabel: "02 / 用户研究", researchTitle: "三种视角，同一条协作流程。", researchBody: "研究结合了 3D 艺术家、建筑师和客户的视角，梳理反馈沟通、版本管理与审批中的摩擦点。以下总结呈现设计机会，不将仍处于概念阶段的产品描述为已有实测成效。", peopleLabel: "参与决策的人", people: [
+    researchLabel: "02 / 用户研究", researchTitle: "三种视角，同一条协作流程。", researchBody: "本节从 3D 艺术家、建筑师和客户的需求出发，梳理反馈、版本和审批问题。由于此案例未记录参与者样本或访谈提纲，这些问题作为待验证的设计假设呈现。", peopleLabel: "参与决策的人", people: [
       { role: "3D 艺术家", need: "需要集中、可视化的反馈，避免解读零散消息。" }, { role: "建筑师 / 管理者", need: "需要跟进进度、版本和待审事项。" }, { role: "审批客户", need: "需要轻松指出修改并完成确认。" },
     ], painLabel: "关键问题", pains: [
       { title: "评论缺少语境", body: "离开图像的消息需要额外解释。" }, { title: "使用了错误版本", body: "缺少历史记录时可能基于旧图修改。" }, { title: "非正式审批", body: "聊天回复无法明确记录接受的内容。" }, { title: "工具分散", body: "文件和决定散落在多个渠道。" },
@@ -137,7 +138,7 @@ export default function RevizoCase() {
   const t = copy[locale];
   const portfolioCopy = translations[locale];
 
-  useCaseScrollReveal(".revizo-case", ".revizo-section-index,.revizo-overview-grid,.revizo-question,.revizo-section-intro,.revizo-people article,.revizo-pain-grid article,.revizo-feature,.revizo-outcome-grid,.revizo-next,.revizo-footer-main");
+  useCaseScrollReveal(".revizo-case", ".revizo-section-index,.revizo-overview-grid,.revizo-question,.revizo-section-intro,.revizo-people article,.revizo-pain-grid article,.revizo-feature,.revizo-outcome-grid,.revizo-next,.case-evidence__intro,.case-evidence__decisions,.case-evidence__plan,.revizo-footer-main");
 
   useEffect(() => {
     try {
@@ -199,6 +200,7 @@ export default function RevizoCase() {
 
     <section className="revizo-section revizo-outcome"><div className="revizo-container"><div className="revizo-section-index"><span>{t.outcomeLabel}</span><RevizoLogo variant="mark" /></div><div className="revizo-outcome-grid"><div><h2>{t.outcomeTitle}</h2><p>{t.outcomeBody}</p></div><div className="revizo-deliverables"><span>{t.deliverablesLabel}</span>{t.deliverables.map((item, i) => <div key={item}><b>0{i + 1}</b><strong>{item}</strong></div>)}</div></div><div className="revizo-next"><span>{t.nextLabel}</span><h3>{t.nextTitle}</h3><p>{t.nextBody}</p></div></div></section>
 
+    <CaseEvidence caseId="revizo" locale={locale} />
     <footer className="revizo-footer"><div className="revizo-container"><div className="revizo-footer-main"><h2>{t.endTitle} <em>{t.endScript}</em></h2><p>{t.endBody}</p><Link href="/#contato">{t.endCta}</Link></div><div className="revizo-footer-bottom"><span>NICOLAS QUERCI / 2026</span><Link href="/#projetos">{t.back} <span aria-hidden="true">↑</span></Link></div></div></footer>
   </main>;
 }

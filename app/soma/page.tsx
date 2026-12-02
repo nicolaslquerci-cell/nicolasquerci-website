@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
+import { CaseEvidence } from "../CaseEvidence";
 import { useCaseScrollReveal } from "../useCaseScrollReveal";
 import "../caseScrollReveal.css";
 import "./soma.css";
@@ -37,7 +38,7 @@ const copy: Record<Locale, CaseCopy> = {
     challengeLabel: "A pergunta de design", challengeTitle: "Como ajudar duas pessoas a tomar decisões financeiras juntas, com menos atrito e mais transparência?",
     challengeBody: "A resposta precisava ir além de registrar valores: deveria tornar acordos visíveis, reduzir o trabalho manual e evitar que pequenas dúvidas virassem grandes conversas.",
     researchLabel: "02 / Evidência", researchTitle: "Antes de desenhar telas, fui entender a relação com o dinheiro.",
-    researchBody: "O estudo apresentado reúne 127 respostas quantitativas e uma análise qualitativa sobre a rotina financeira de casais. Os dados ajudaram a priorizar onde a experiência precisava ser mais clara.",
+    researchBody: "O material do projeto apresenta 127 respostas quantitativas e uma análise qualitativa sobre finanças em casal. Como recrutamento, período e roteiro da coleta não estão documentados neste case, os números orientam hipóteses de design; não demonstram a eficácia do protótipo.",
     participants: "participantes", participantsDetail: "responderam à pesquisa quantitativa do estudo", findings: ["sentem dificuldade ou desalinhamento ao organizar as finanças a dois", "ainda usam planilhas ou anotações físicas para o controle básico", "gostariam de um aplicativo móvel dedicado para casais"],
     insightLabel: "Da pesquisa à decisão", insightTitle: "O insight só vale quando muda o produto.",
     insightBody: "Agrupei as fricções mais recorrentes em decisões de produto. Cada resposta da interface tem uma razão de existir.",
@@ -77,7 +78,7 @@ const copy: Record<Locale, CaseCopy> = {
     challengeLabel: "The design question", challengeTitle: "How might two people make financial decisions together with less friction and more transparency?",
     challengeBody: "The answer had to go beyond logging amounts: it needed to make agreements visible, reduce manual work and keep small doubts from becoming big conversations.",
     researchLabel: "02 / Evidence", researchTitle: "Before drawing screens, I explored how couples handle money.",
-    researchBody: "The study includes 127 survey responses and qualitative analysis of couples' financial routines. The findings helped prioritize where the experience needed to be clearer.",
+    researchBody: "The project materials present 127 survey responses and qualitative analysis of couples' financial routines. Recruitment, timing and the study script are not documented in this case, so the figures inform design hypotheses rather than prove the prototype works.",
     participants: "participants", participantsDetail: "answered the study's quantitative survey", findings: ["find it difficult to organize finances together", "still rely on spreadsheets or paper notes", "would like a dedicated mobile app for couples"],
     insightLabel: "From research to decisions", insightTitle: "An insight matters when it changes the product.",
     insightBody: "I translated the most common friction points into product decisions. Every interface response has a reason behind it.",
@@ -117,7 +118,7 @@ const copy: Record<Locale, CaseCopy> = {
     challengeLabel: "La pregunta de diseño", challengeTitle: "¿Cómo ayudar a dos personas a decidir juntas con menos fricción y más transparencia?",
     challengeBody: "La respuesta debía ir más allá de registrar importes: hacer visibles los acuerdos, reducir el trabajo manual y evitar que pequeñas dudas se convirtieran en grandes discusiones.",
     researchLabel: "02 / Evidencia", researchTitle: "Antes de diseñar pantallas, investigué la relación con el dinero.",
-    researchBody: "El estudio reúne 127 respuestas cuantitativas y un análisis cualitativo de las rutinas financieras de las parejas. Los hallazgos ayudaron a definir prioridades.",
+    researchBody: "El material del proyecto presenta 127 respuestas cuantitativas y un análisis cualitativo. El reclutamiento, las fechas y el guion no están documentados en este caso; las cifras orientan hipótesis de diseño, no prueban la eficacia del prototipo.",
     participants: "participantes", participantsDetail: "respondieron la encuesta cuantitativa del estudio", findings: ["tienen dificultades para organizar las finanzas en pareja", "aún usan hojas de cálculo o notas en papel", "querrían una aplicación móvil dedicada a parejas"],
     insightLabel: "De la investigación a la decisión", insightTitle: "Un hallazgo importa cuando cambia el producto.",
     insightBody: "Convertí las fricciones recurrentes en decisiones de producto. Cada respuesta de la interfaz tiene una razón.",
@@ -157,7 +158,7 @@ const copy: Record<Locale, CaseCopy> = {
     challengeLabel: "设计问题", challengeTitle: "如何帮助两个人以更少的摩擦、更高的透明度共同做财务决定？",
     challengeBody: "设计不能只记录金额，还需要让约定清晰可见，减少手工操作，避免小疑问变成大争执。",
     researchLabel: "02 / 研究依据", researchTitle: "在画界面之前，先理解伴侣如何谈钱。",
-    researchBody: "该研究包含 127 份问卷回复以及对伴侣财务习惯的定性分析。这些发现帮助确定了体验优化的重点。",
+    researchBody: "项目资料呈现了 127 份问卷回复和对伴侣财务习惯的定性分析。此案例未记录招募方式、研究时间和访谈提纲，因此这些数据用于指导设计假设，不能证明原型的成效。",
     participants: "名参与者", participantsDetail: "回答了案例中的定量问卷", findings: ["认为共同管理财务存在困难或分歧", "仍使用表格或纸质记录管理开支", "希望使用专为伴侣设计的移动应用"],
     insightLabel: "从研究到决策", insightTitle: "只有改变产品的洞察，才真正有价值。",
     insightBody: "我把反复出现的痛点转化为产品决策，让每个界面方案都有依据。",
@@ -232,7 +233,7 @@ export default function SomaCase() {
   const t = copy[locale];
   const portfolioCopy = translations[locale];
 
-  useCaseScrollReveal(".soma-case", ".case-section-index,.case-overview-content,.case-challenge,.case-section-heading,.case-research-board,.case-insights-intro,.case-decision,.case-feature,.case-outcome-grid,.case-next,.case-footer-main");
+  useCaseScrollReveal(".soma-case", ".case-section-index,.case-overview-content,.case-challenge,.case-section-heading,.case-research-board,.case-insights-intro,.case-decision,.case-feature,.case-outcome-grid,.case-next,.case-evidence__intro,.case-evidence__decisions,.case-evidence__plan,.case-footer-main");
 
   useEffect(() => {
     try {
@@ -381,6 +382,7 @@ export default function SomaCase() {
         <div className="case-next"><span>{t.nextLabel}</span><h3>{t.nextTitle}</h3><p>{t.nextBody}</p></div>
       </section>
 
+      <CaseEvidence caseId="soma" locale={locale} />
       <footer className="case-footer">
         <div className="case-container">
           <div className="case-footer-main">

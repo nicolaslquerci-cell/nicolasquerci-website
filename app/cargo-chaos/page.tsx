@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
+import { CaseEvidence } from "../CaseEvidence";
 import { CaseMobileNavigation } from "../CaseMobileNavigation";
 import { useCaseScrollReveal } from "../useCaseScrollReveal";
 import "../caseScrollReveal.css";
@@ -119,6 +120,9 @@ export default function CargoChaosCase() {
       ".cc-palette > div",
       ".cc-principles article",
       ".cc-next",
+      ".case-evidence__intro",
+      ".case-evidence__decisions",
+      ".case-evidence__plan",
       ".cc-footer .cc-wrap > img",
       ".cc-footer .cc-wrap > h2",
       ".cc-footer .cc-wrap > p",
@@ -159,6 +163,7 @@ export default function CargoChaosCase() {
 
     <section id="system" className="cc-system cc-section"><div className="cc-wrap"><div className="cc-index"><span>{t.systemLabel}</span><span>✳</span></div><div className="cc-heading"><h2>{t.systemTitle}</h2><p>{t.systemBody}</p></div><div className="cc-palette">{["#FFC928", "#FF792D", "#25212C", "#4BAEF5", "#F4E7D4"].map((color, i) => <div key={color}><span>{color}</span><strong>{t.paletteLabels[i]}</strong></div>)}</div><div className="cc-principles">{t.principles.map(([title, body], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div><div className="cc-next"><span>{t.nextLabel}</span><h3>{t.nextTitle}</h3><p>{t.nextBody}</p></div></div></section>
 
+    <CaseEvidence caseId="cargo" locale={locale} />
     <footer className="cc-footer"><div className="cc-wrap"><img src="/cargo-chaos/logo-main.png" alt="" /><h2>{t.endTitle}</h2><p>{t.endBody}</p><Link href="/#contato">{t.endCta}</Link><div className="cc-footer-bottom"><span>NICOLAS QUERCI / 2026</span><Link href="/#projetos">{t.back} <span aria-hidden="true">↑</span></Link></div></div></footer>
   </main>;
 }

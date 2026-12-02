@@ -28,9 +28,9 @@ type Copy = {
   services: {
     headline: [string, string]; description: string; cta: string; capabilitiesLabel: string;
     cards: [
-      { title: string; description: string; capabilities: [string, string, string] },
-      { title: string; description: string; capabilities: [string, string, string] },
-      { title: string; description: string; capabilities: [string, string, string] },
+      { title: string; description: string; capabilities: [string, string, string, string, string] },
+      { title: string; description: string; capabilities: [string, string, string, string, string] },
+      { title: string; description: string; capabilities: [string, string, string, string, string] },
     ];
   };
   contact: {
@@ -112,9 +112,9 @@ export const translations: Record<Locale, Copy> = {
       description: "Atuo da descoberta à implementação, conectando necessidades das pessoas, objetivos do negócio e viabilidade técnica. O foco é criar produtos claros, úteis e possíveis de construir.",
       cta: "Vamos conversar", capabilitiesLabel: "O que posso entregar",
       cards: [
-        { title: "Descoberta & estratégia", description: "Investigo o contexto, ouço usuários e organizo evidências para definir o problema certo e priorizar oportunidades.", capabilities: ["Pesquisa com usuários", "Jornadas e fluxos", "Arquitetura da informação"] },
-        { title: "Design de produto & UI", description: "Transformo hipóteses em fluxos, protótipos e interfaces; testo o que funciona antes de escalar.", capabilities: ["Prototipação", "Testes de usabilidade", "Design Systems"] },
-        { title: "Front-end & implementação", description: "Aproximo design e engenharia com componentes consistentes e interfaces responsivas, cuidando da experiência até a entrega.", capabilities: ["React e CSS", "Componentes", "Handoff"] },
+        { title: "Descoberta & estratégia", description: "Investigo o contexto, ouço usuários e organizo evidências para definir o problema certo e priorizar oportunidades.", capabilities: ["Pesquisa com usuários", "Jornadas e fluxos", "Arquitetura da informação", "Análise de comportamento", "Priorização de oportunidades"] },
+        { title: "Design de produto & UI", description: "Transformo hipóteses em fluxos, protótipos e interfaces; testo o que funciona antes de escalar.", capabilities: ["Prototipação", "Testes de usabilidade", "Design Systems", "Componentes e variantes", "Design Tokens"] },
+        { title: "Front-end & implementação", description: "Aproximo design e engenharia com componentes consistentes e interfaces responsivas, cuidando da experiência até a entrega.", capabilities: ["React e CSS", "Componentes React", "Handoff para desenvolvimento", "HTML e JavaScript", "Interfaces responsivas"] },
       ],
     },
     contact: {
@@ -188,9 +188,9 @@ export const translations: Record<Locale, Copy> = {
       description: "I work from discovery through implementation, connecting people's needs, business goals, and technical feasibility. The goal is to create products that are clear, useful, and practical to build.",
       cta: "Let's talk", capabilitiesLabel: "What I can deliver",
       cards: [
-        { title: "Discovery & strategy", description: "I explore the context, listen to users, and organize evidence to define the right problem and prioritize opportunities.", capabilities: ["User research", "Journeys and flows", "Information architecture"] },
-        { title: "Product design & UI", description: "I turn hypotheses into flows, prototypes, and interfaces, testing what works before scaling it.", capabilities: ["Prototyping", "Usability testing", "Design systems"] },
-        { title: "Front-end & implementation", description: "I bring design and engineering closer with consistent components and responsive interfaces, carrying the experience through to delivery.", capabilities: ["React and CSS", "Components", "Handoff"] },
+        { title: "Discovery & strategy", description: "I explore the context, listen to users, and organize evidence to define the right problem and prioritize opportunities.", capabilities: ["User research", "Journeys and flows", "Information architecture", "Behavior analysis", "Opportunity prioritization"] },
+        { title: "Product design & UI", description: "I turn hypotheses into flows, prototypes, and interfaces, testing what works before scaling it.", capabilities: ["Prototyping", "Usability testing", "Design systems", "Components and variants", "Design tokens"] },
+        { title: "Front-end & implementation", description: "I bring design and engineering closer with consistent components and responsive interfaces, carrying the experience through to delivery.", capabilities: ["React and CSS", "React components", "Developer handoff", "HTML and JavaScript", "Responsive interfaces"] },
       ],
     },
     contact: {
@@ -264,9 +264,9 @@ export const translations: Record<Locale, Copy> = {
       description: "Trabajo desde el descubrimiento hasta la implementación, conectando las necesidades de las personas, los objetivos del negocio y la viabilidad técnica. Busco crear productos claros, útiles y posibles de construir.",
       cta: "Hablemos", capabilitiesLabel: "Qué puedo aportar",
       cards: [
-        { title: "Descubrimiento y estrategia", description: "Investigo el contexto, escucho a los usuarios y organizo la evidencia para definir el problema adecuado y priorizar oportunidades.", capabilities: ["Investigación con usuarios", "Recorridos y flujos", "Arquitectura de información"] },
-        { title: "Diseño de producto e interfaces", description: "Convierto hipótesis en flujos, prototipos e interfaces, y valido qué funciona antes de escalar.", capabilities: ["Prototipado", "Pruebas de usabilidad", "Sistemas de diseño"] },
-        { title: "Front-end e implementación", description: "Acerco diseño e ingeniería con componentes consistentes e interfaces responsivas, cuidando la experiencia hasta la entrega.", capabilities: ["React y CSS", "Componentes", "Entrega a desarrollo"] },
+        { title: "Descubrimiento y estrategia", description: "Investigo el contexto, escucho a los usuarios y organizo la evidencia para definir el problema adecuado y priorizar oportunidades.", capabilities: ["Investigación con usuarios", "Recorridos y flujos", "Arquitectura de información", "Análisis del comportamiento", "Priorización de oportunidades"] },
+        { title: "Diseño de producto e interfaces", description: "Convierto hipótesis en flujos, prototipos e interfaces, y valido qué funciona antes de escalar.", capabilities: ["Prototipado", "Pruebas de usabilidad", "Sistemas de diseño", "Componentes y variantes", "Design tokens"] },
+        { title: "Front-end e implementación", description: "Acerco diseño e ingeniería con componentes consistentes e interfaces responsivas, cuidando la experiencia hasta la entrega.", capabilities: ["React y CSS", "Componentes React", "Entrega a desarrollo", "HTML y JavaScript", "Interfaces responsivas"] },
       ],
     },
     contact: {
@@ -340,9 +340,9 @@ export const translations: Record<Locale, Copy> = {
       description: "我从需求探索到落地实现全程参与，将用户需求、业务目标与技术可行性连接起来，打造清晰、实用且可实现的数字产品。",
       cta: "聊聊项目", capabilitiesLabel: "可提供的服务",
       cards: [
-        { title: "探索与策略", description: "研究项目背景、倾听用户并整理证据，明确真正需要解决的问题，确定机会优先级。", capabilities: ["用户研究", "用户旅程与流程", "信息架构"] },
-        { title: "产品与界面设计", description: "将假设转化为流程、原型和界面，并在扩展方案之前验证效果。", capabilities: ["原型设计", "可用性测试", "设计系统"] },
-        { title: "前端与实现", description: "通过一致的组件和响应式界面衔接设计与开发，持续关注最终交付的使用体验。", capabilities: ["React 与 CSS", "组件开发", "设计交付"] },
+        { title: "探索与策略", description: "研究项目背景、倾听用户并整理证据，明确真正需要解决的问题，确定机会优先级。", capabilities: ["用户研究", "用户旅程与流程", "信息架构", "行为分析", "机会优先级排序"] },
+        { title: "产品与界面设计", description: "将假设转化为流程、原型和界面，并在扩展方案之前验证效果。", capabilities: ["原型设计", "可用性测试", "设计系统", "组件与变体", "设计令牌"] },
+        { title: "前端与实现", description: "通过一致的组件和响应式界面衔接设计与开发，持续关注最终交付的使用体验。", capabilities: ["React 与 CSS", "React 组件", "开发交接", "HTML 与 JavaScript", "响应式界面"] },
       ],
     },
     contact: {

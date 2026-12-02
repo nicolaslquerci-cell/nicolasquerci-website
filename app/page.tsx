@@ -659,23 +659,25 @@ export default function Home() {
       <section id="serviços" className="services-section" aria-labelledby="services-title">
         <div className="services-grid">
           <div className="services-intro">
-            <span className="services-label">{t.nav.services}</span>
             <h2 id="services-title" className="services-title">
               <span>{t.services.headline[0]}</span>
               <em>{t.services.headline[1]}</em>
             </h2>
-            <p className="services-description">{t.services.description}</p>
-            <a href="#contato" className="hero-button services-cta"><span>{t.services.cta}</span></a>
+            <div className="services-intro-aside">
+              <p className="services-description">{t.services.description}</p>
+              <a href="#contato" className="hero-button services-cta"><span>{t.services.cta}</span></a>
+            </div>
           </div>
           <ol className="services-list">
             {t.services.cards.map((service, index) => (
               <li className="services-card" key={service.title}>
-                <div className="services-card-heading">
-                  <span className="services-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span className="services-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <div className="services-card-main">
                   <h3>{service.title}</h3>
+                  <p>{service.description}</p>
                 </div>
-                <p>{service.description}</p>
                 <div className="services-capabilities" aria-label={t.services.capabilitiesLabel}>
+                  <small>{t.services.capabilitiesLabel}</small>
                   {service.capabilities.map((capability) => <span key={capability}>{capability}</span>)}
                 </div>
               </li>
