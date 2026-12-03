@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- Vinext needs document navigation back to homepage sections. */
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
 import { CaseEvidence } from "../CaseEvidence";
@@ -146,8 +146,8 @@ export default function CargoChaosCase() {
 
   return <main className="cc-case">
     <header className="site-header site-header-expanded cc-site-header" aria-label={portfolio.ui.header}>
-      <Link href="/#top" className="site-logo" aria-label={portfolio.ui.home}><img src="/logo.png" alt="" width="30" height="30" /></Link>
-      <HeaderNavigation label={portfolio.ui.navigation} openLabel={portfolio.ui.openMenu} closeLabel={portfolio.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{links.map((item) => <Link key={item.id} href={`/#${item.id}`} className={item.id === "projetos" ? "is-active" : undefined} aria-current={item.id === "projetos" ? "page" : undefined}>{portfolio.nav[item.key]}</Link>)}</HeaderNavigation>
+      <a href="/" className="site-logo" aria-label={portfolio.ui.home}><img src="/logo.png" alt="" width="30" height="30" /></a>
+      <HeaderNavigation label={portfolio.ui.navigation} openLabel={portfolio.ui.openMenu} closeLabel={portfolio.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{links.map((item) => <a key={item.id} href={`/#${item.id}`} className={item.id === "projetos" ? "is-active" : undefined} aria-current={item.id === "projetos" ? "page" : undefined}>{portfolio.nav[item.key]}</a>)}</HeaderNavigation>
       <div className="language-selector"><button className="language-button" type="button" aria-label={portfolio.ui.selectLanguage} aria-expanded={languageOpen} aria-controls="cargo-language-dropdown" onClick={() => setLanguageOpen(!languageOpen)}><span className="language-icon" aria-hidden="true" /></button><div id="cargo-language-dropdown" className={`language-dropdown${languageOpen ? " is-open" : ""}`} aria-hidden={!languageOpen} inert={!languageOpen}>{languageOptions.map((item) => <button key={item.code} type="button" lang={item.lang} aria-current={locale === item.code ? "true" : undefined} onClick={() => { setLocale(item.code); setLanguageOpen(false); }}>{item.label}</button>)}</div></div>
     </header>
     <div className="cc-project-nav"><div className="cc-project-nav-inner"><a href="#top" aria-label="Cargo Chaos"><img src="/cargo-chaos/logo-main.png" alt="Cargo Chaos" /></a><CaseMobileNavigation label={t.caseNavigation} openLabel={portfolio.ui.openMenu} closeLabel={portfolio.ui.closeMenu} items={anchors.map((id, i) => ({ id, label: t.nav[i] }))} activeSection={activeSection} onOpen={() => setLanguageOpen(false)} /></div></div>
@@ -164,6 +164,6 @@ export default function CargoChaosCase() {
     <section id="system" className="cc-system cc-section"><div className="cc-wrap"><div className="cc-index"><span>{t.systemLabel}</span><span>✳</span></div><div className="cc-heading"><h2>{t.systemTitle}</h2><p>{t.systemBody}</p></div><div className="cc-palette">{["#FFC928", "#FF792D", "#25212C", "#4BAEF5", "#F4E7D4"].map((color, i) => <div key={color}><span>{color}</span><strong>{t.paletteLabels[i]}</strong></div>)}</div><div className="cc-principles">{t.principles.map(([title, body], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div><div className="cc-next"><span>{t.nextLabel}</span><h3>{t.nextTitle}</h3><p>{t.nextBody}</p></div></div></section>
 
     <CaseEvidence caseId="cargo" locale={locale} />
-    <footer className="cc-footer"><div className="cc-wrap"><img src="/cargo-chaos/logo-main.png" alt="" /><h2>{t.endTitle}</h2><p>{t.endBody}</p><Link href="/#contato">{t.endCta}</Link><div className="cc-footer-bottom"><span>NICOLAS QUERCI / 2026</span><Link href="/#projetos">{t.back} <span aria-hidden="true">↑</span></Link></div></div></footer>
+    <footer className="cc-footer"><div className="cc-wrap"><div className="cc-footer-main"><img src="/cargo-chaos/logo-main.png" alt="" /><h2>{t.endTitle}</h2><p>{t.endBody}</p><a href="/#contato">{t.endCta}</a></div><div className="cc-footer-bottom"><span>NICOLAS QUERCI / 2026</span><a href="/#projetos">{t.back} <span aria-hidden="true">↑</span></a></div></div></footer>
   </main>;
 }

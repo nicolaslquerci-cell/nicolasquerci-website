@@ -63,3 +63,6 @@
 @keyframes revizo-dot-pop{from{transform:scale(.5);opacity:.4}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.revizo-step-line::after{transform:scaleX(1)}}
 @media(max-width:700px){.revizo-case .revizo-site-header .site-nav a{font-size:clamp(11px,3vw,12px)}}
+.revizo-footer{padding-top:100px}
+.revizo-footer>.revizo-container{min-height:calc(100svh - 175px)}
+@media(max-width:800px){.revizo-footer{padding-top:80px}.revizo-footer-main{padding-block:80px}}

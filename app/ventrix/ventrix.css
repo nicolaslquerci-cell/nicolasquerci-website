@@ -59,3 +59,6 @@
 .vx-mobile-screen-strip figcaption{margin-top:12px;color:#b7ccd4;font-size:13px}
 @media(max-width:1000px){.vx-generated-hero{width:100%;margin:0}.vx-mobile-showcase{grid-template-columns:1fr}.vx-mobile-editorial{max-height:none}}
 @media(max-width:520px){.vx-showcase{padding:9px 9px 0}.vx-editorial-image{aspect-ratio:1;max-height:none}.vx-screen-card{padding:16px}.vx-screengrab{margin-top:16px}.vx-mobile-showcase{padding:18px}.vx-mobile-screen-strip figure{flex-basis:125px}}
+.ventrix-footer{padding-top:100px}
+.ventrix-footer>.ventrix-container{min-height:calc(100svh - 175px)}
+@media(max-width:800px){.ventrix-footer{padding-top:80px}.ventrix-footer-main{padding-block:80px}}

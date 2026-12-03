@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- Vinext needs document navigation back to homepage sections. */
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
 import { CaseEvidence } from "../CaseEvidence";
@@ -217,8 +217,8 @@ export default function VentrixCase() {
 
   return <main className={`ventrix-case locale-${locale}`}>
     <header className="site-header site-header-expanded ventrix-site-header" aria-label={portfolioCopy.ui.header}>
-      <Link href="/#top" className="site-logo" aria-label={portfolioCopy.ui.home}><img src="/logo.png" alt="" width="30" height="30" /></Link>
-      <HeaderNavigation label={portfolioCopy.ui.navigation} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{portfolioLinks.map((link) => <Link key={link.id} href={`/#${link.id}`} className={link.id === "projetos" ? "is-active" : undefined} aria-current={link.id === "projetos" ? "page" : undefined}>{portfolioCopy.nav[link.key]}</Link>)}</HeaderNavigation>
+      <a href="/" className="site-logo" aria-label={portfolioCopy.ui.home}><img src="/logo.png" alt="" width="30" height="30" /></a>
+      <HeaderNavigation label={portfolioCopy.ui.navigation} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{portfolioLinks.map((link) => <a key={link.id} href={`/#${link.id}`} className={link.id === "projetos" ? "is-active" : undefined} aria-current={link.id === "projetos" ? "page" : undefined}>{portfolioCopy.nav[link.key]}</a>)}</HeaderNavigation>
       <div className="language-selector"><button className="language-button" type="button" aria-label={portfolioCopy.ui.selectLanguage} aria-expanded={languageOpen} aria-controls="ventrix-language-dropdown" onClick={() => setLanguageOpen((open) => !open)}><span aria-hidden="true" className="language-icon" /></button><div id="ventrix-language-dropdown" className={`language-dropdown${languageOpen ? " is-open" : ""}`} aria-hidden={!languageOpen} inert={!languageOpen}>{languageOptions.map((item) => <button key={item.code} type="button" lang={item.lang} aria-current={locale === item.code ? "true" : undefined} onClick={() => { setLocale(item.code); setLanguageOpen(false); }}>{item.label}</button>)}</div></div>
     </header>
     <div className="ventrix-project-nav"><div className="ventrix-project-nav-inner"><a href="#top" aria-label={t.topLabel}><img src="/ventrix-symbol.svg" alt="" /></a><CaseMobileNavigation label={t.navLabel} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} items={sections.map((id, i) => ({ id, label: t.nav[i] }))} activeSection={activeSection} onOpen={() => setLanguageOpen(false)} /></div></div>
@@ -247,6 +247,6 @@ export default function VentrixCase() {
     <section className="ventrix-section ventrix-outcome"><div className="ventrix-container"><div className="ventrix-index"><span>{t.outcomeLabel}</span><img src="/ventrix-symbol.svg" alt="" /></div><div className="ventrix-outcome-grid"><div className="ventrix-outcome-copy"><h2>{t.outcomeTitle}</h2><p>{t.outcomeBody}</p></div><ul className="ventrix-outcome-list">{t.outcomePoints.map((point, i) => <li key={point}><span>0{i + 1}</span>{point}</li>)}</ul></div></div></section>
 
     <CaseEvidence caseId="ventrix" locale={locale} />
-    <footer className="ventrix-footer"><div className="ventrix-container"><div className="ventrix-footer-main"><img src="/ventrix-symbol.svg" alt="" /><h2>{t.endTitle}</h2><p>{t.endBody}</p><Link href="/#contato">{t.endCta}</Link></div><div className="ventrix-footer-bottom"><span>NICOLAS QUERCI / 2026</span><Link href="/#projetos">{t.back} <span aria-hidden="true">↑</span></Link></div></div></footer>
+    <footer className="ventrix-footer"><div className="ventrix-container"><div className="ventrix-footer-main"><img src="/ventrix-symbol.svg" alt="" /><h2>{t.endTitle}</h2><p>{t.endBody}</p><a href="/#contato">{t.endCta}</a></div><div className="ventrix-footer-bottom"><span>NICOLAS QUERCI / 2026</span><a href="/#projetos">{t.back} <span aria-hidden="true">↑</span></a></div></div></footer>
   </main>;
 }

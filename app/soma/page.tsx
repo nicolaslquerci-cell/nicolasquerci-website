@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- Vinext needs document navigation back to homepage sections. */
 
 import { useEffect, useRef, useState } from "react";
 import { languageOptions, translations, type Locale } from "../i18n";
@@ -293,7 +294,7 @@ export default function SomaCase() {
   return (
     <main className={`soma-case locale-${locale}`}>
       <header className="site-header site-header-expanded case-site-header" aria-label={portfolioCopy.ui.header}>
-        <a href="/#top" className="site-logo" aria-label={portfolioCopy.ui.home}>
+        <a href="/" className="site-logo" aria-label={portfolioCopy.ui.home}>
           <img src="/logo.png" alt="" width="30" height="30" />
         </a>
         <HeaderNavigation label={portfolioCopy.ui.navigation} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>

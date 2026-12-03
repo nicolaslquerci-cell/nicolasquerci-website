@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- Vinext needs document navigation back to homepage sections. */
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { languageOptions, translations, type Locale } from "../i18n";
 import { HeaderNavigation } from "../HeaderNavigation";
 import { CaseEvidence } from "../CaseEvidence";
@@ -179,8 +179,8 @@ export default function RevizoCase() {
 
   return <main className={`revizo-case locale-${locale}`}>
     <header className="site-header site-header-expanded revizo-site-header" aria-label={portfolioCopy.ui.header}>
-      <Link href="/#top" className="site-logo" aria-label={portfolioCopy.ui.home}><img src="/logo.png" alt="" width="30" height="30" /></Link>
-      <HeaderNavigation label={portfolioCopy.ui.navigation} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{portfolioLinks.map((link) => <Link key={link.id} href={`/#${link.id}`} className={link.id === "projetos" ? "is-active" : undefined} aria-current={link.id === "projetos" ? "page" : undefined}>{portfolioCopy.nav[link.key]}</Link>)}</HeaderNavigation>
+      <a href="/" className="site-logo" aria-label={portfolioCopy.ui.home}><img src="/logo.png" alt="" width="30" height="30" /></a>
+      <HeaderNavigation label={portfolioCopy.ui.navigation} openLabel={portfolioCopy.ui.openMenu} closeLabel={portfolioCopy.ui.closeMenu} onOpen={() => setLanguageOpen(false)}>{portfolioLinks.map((link) => <a key={link.id} href={`/#${link.id}`} className={link.id === "projetos" ? "is-active" : undefined} aria-current={link.id === "projetos" ? "page" : undefined}>{portfolioCopy.nav[link.key]}</a>)}</HeaderNavigation>
       <div className="language-selector"><button className="language-button" type="button" aria-label={portfolioCopy.ui.selectLanguage} aria-expanded={languageOpen} aria-controls="revizo-language-dropdown" onClick={() => setLanguageOpen((open) => !open)}><span aria-hidden="true" className="language-icon" /></button>
         <div id="revizo-language-dropdown" className={`language-dropdown${languageOpen ? " is-open" : ""}`} aria-hidden={!languageOpen} inert={!languageOpen}>{languageOptions.map((item) => <button key={item.code} type="button" lang={item.lang} aria-current={locale === item.code ? "true" : undefined} onClick={() => { setLocale(item.code); setLanguageOpen(false); }}>{item.label}</button>)}</div>
       </div>
@@ -201,6 +201,6 @@ export default function RevizoCase() {
     <section className="revizo-section revizo-outcome"><div className="revizo-container"><div className="revizo-section-index"><span>{t.outcomeLabel}</span><RevizoLogo variant="mark" /></div><div className="revizo-outcome-grid"><div><h2>{t.outcomeTitle}</h2><p>{t.outcomeBody}</p></div><div className="revizo-deliverables"><span>{t.deliverablesLabel}</span>{t.deliverables.map((item, i) => <div key={item}><b>0{i + 1}</b><strong>{item}</strong></div>)}</div></div><div className="revizo-next"><span>{t.nextLabel}</span><h3>{t.nextTitle}</h3><p>{t.nextBody}</p></div></div></section>
 
     <CaseEvidence caseId="revizo" locale={locale} />
-    <footer className="revizo-footer"><div className="revizo-container"><div className="revizo-footer-main"><h2>{t.endTitle} <em>{t.endScript}</em></h2><p>{t.endBody}</p><Link href="/#contato">{t.endCta}</Link></div><div className="revizo-footer-bottom"><span>NICOLAS QUERCI / 2026</span><Link href="/#projetos">{t.back} <span aria-hidden="true">↑</span></Link></div></div></footer>
+    <footer className="revizo-footer"><div className="revizo-container"><div className="revizo-footer-main"><h2>{t.endTitle} <em>{t.endScript}</em></h2><p>{t.endBody}</p><a href="/#contato">{t.endCta}</a></div><div className="revizo-footer-bottom"><span>NICOLAS QUERCI / 2026</span><a href="/#projetos">{t.back} <span aria-hidden="true">↑</span></a></div></div></footer>
   </main>;
 }
