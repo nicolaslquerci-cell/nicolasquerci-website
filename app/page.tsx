@@ -332,7 +332,7 @@ export default function Home() {
         : "";
 
   return (
-    <main className={`site-shell locale-${locale}`}>
+    <main id="top" className={`site-shell locale-${locale}`}>
       <div className="site-grid">
         <header
           className={`site-header${isHeaderExpanded ? " site-header-expanded" : ""}`}
